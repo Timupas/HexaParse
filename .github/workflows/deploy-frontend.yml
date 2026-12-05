@@ -38,6 +38,7 @@ jobs:
         working-directory: frontend
         env:
           GITHUB_PAGES: "true"
+          VITE_PREVIEW_MODE: ${{ vars.VITE_API_URL == '' }}
           VITE_API_URL: ${{ vars.VITE_API_URL || 'https://api-not-configured.invalid' }}
         run: npm run build
       - name: Upload Pages artifact

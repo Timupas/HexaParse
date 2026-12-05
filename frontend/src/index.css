@@ -446,6 +446,8 @@ body { background: var(--solid-bg); }
 
 .scan-preview-tile.has-result { position: relative; padding: 0; overflow: hidden; }
 .scan-preview-tile.has-result .nft-artwork { position: absolute; inset: 0; }
+.preview-notice { margin: 12px 0; padding: 10px 12px; border: 1px solid rgba(255,255,255,.14); border-radius: 12px; color: #b7b7bd; background: rgba(255,255,255,.035); font: 400 8px Benzin, sans-serif; letter-spacing: .08em; text-align: center; }
+.scan-button:disabled { opacity: .48; cursor: not-allowed; }
 .live-lot-panel { height: 252px; min-height: 252px; padding: 10px; overflow: auto; border-radius: 20px; scrollbar-width: thin; }
 .live-lot-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(94px, 1fr)); gap: 9px; }
 .live-lot-empty { min-height: 230px; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 8px; color: #aaa; text-align: center; }

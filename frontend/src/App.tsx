@@ -31,6 +31,7 @@ const DEFAULT_SETTINGS: UserSettings = {
   language: 'en', theme_preset: 'MONOCHROME', solid_color: '#030303',
   custom_theme: null, compact_mode: false, haptics: true, custom_theme_unlocked: false,
 }
+const PREVIEW_MODE = import.meta.env.VITE_PREVIEW_MODE === 'true'
 const LOW_POWER_DEVICE = typeof navigator !== 'undefined' && (navigator.hardwareConcurrency || 8) <= 4
 const MIN_SNOWFLAKES = 4
 const MAX_SNOWFLAKES = LOW_POWER_DEVICE ? 8 : 28
@@ -237,6 +238,7 @@ export default function App() {
   }, [])
 
   useEffect(() => {
+    if (PREVIEW_MODE) return
     void getEntitlements().then(setEntitlements).catch((cause: Error) => setError(cause.message))
     void getUserSettings().then((settings) => {
       setUserSettings(settings)
@@ -257,7 +259,7 @@ export default function App() {
   }, [persistColors])
 
   useEffect(() => {
-    if (section !== 'scanner') return
+    if (section !== 'scanner' || PREVIEW_MODE) return
     let timer: number | undefined
     let disposed = false
     let refreshing = false
@@ -468,6 +470,8 @@ export default function App() {
         </div>
       </header>
 
+      {PREVIEW_MODE && <div className="preview-notice" role="status">{t('visualPreviewOnly')}</div>}
+
       {section === 'scanner' && (
         <Scanner
           t={t}
@@ -648,7 +652,7 @@ function Scanner({
             {locked && <LockKeyhole size={11} strokeWidth={2} />}{label}
           </button>
         })}</div>
-        <button className="btn-primary scan-button" onClick={onScan} disabled={loading}>
+        <button className="btn-primary scan-button" onClick={onScan} disabled={loading || PREVIEW_MODE}>
           <Radar size={17} strokeWidth={2} />{loading ? t('scanning') : t('scanAction')}<ArrowUpRight size={17} strokeWidth={2} />
         </button>
       </section>

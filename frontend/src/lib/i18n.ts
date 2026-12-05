@@ -4,6 +4,7 @@ export type { Locale } from './types'
 
 export const translations = {
   en: {
+    visualPreviewOnly: 'VISUAL PREVIEW ONLY · BACKEND NOT CONNECTED',
     scanner: 'SCANNER', plans: 'PLANS', settings: 'SETTINGS', profile: 'PROFILE',
     giftMarket: 'TELEGRAM GIFT MARKET', belowFloor: 'BELOW FLOOR · LIVE FEED', free: 'FREE',
     scannerTitle: 'MARKET SCANNER', scannerSubtitle: 'Undervalued gifts, detected live.',
@@ -62,6 +63,7 @@ export const translations = {
     promoTestInfo: 'Use the test code configured by the app administrator.',
   },
   ru: {
+    visualPreviewOnly: 'ТОЛЬКО ПРЕДПРОСМОТР · СЕРВЕР НЕ ПОДКЛЮЧЁН',
     scanner: 'SCANNER', plans: 'PLANS', settings: 'SETTINGS', profile: 'PROFILE',
     giftMarket: 'TELEGRAM GIFT MARKET', belowFloor: 'НИЖЕ ФЛОРА · LIVE FEED', free: 'FREE',
     scannerTitle: 'СКАНЕР РЫНКА', scannerSubtitle: 'Недооценённые подарки в реальном времени.',
