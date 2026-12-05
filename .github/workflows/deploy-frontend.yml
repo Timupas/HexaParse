@@ -19,7 +19,6 @@ concurrency:
 
 jobs:
   deploy:
-    if: ${{ vars.VITE_API_URL != '' }}
     runs-on: ubuntu-latest
     environment:
       name: github-pages
@@ -42,7 +41,7 @@ jobs:
         working-directory: frontend
         env:
           GITHUB_PAGES: "true"
-          VITE_API_URL: ${{ vars.VITE_API_URL }}
+          VITE_API_URL: ${{ vars.VITE_API_URL || 'https://api-not-configured.invalid' }}
         run: npm run build
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
